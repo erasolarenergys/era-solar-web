@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ERA Solar Energy – Instalación de paneles solares para hogares y empresas en Panamá. Reduce tu factura eléctrica hasta un 80%. Solicita tu evaluación gratuita hoy." />
+  <meta name="keywords" content="paneles solares, energía solar, instalación solar, ahorro eléctrico, ERA Solar Energy, Panamá" />
+  <meta property="og:title" content="ERA Solar Energy – Energía Solar que Transforma tu Vida" />
+  <meta property="og:description" content="Reduce tu factura eléctrica hasta 80%. Instalación profesional de paneles solares en Panamá." />
+  <meta property="og:type" content="website" />
+  <title>ERA Solar Energy – Energía que Transforma</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            solar: {
+              green:      '#7ab648',
+              darkgreen:  '#5a8c30',
+              navy:       '#1e3a5f',
+              navylight:  '#2b4f7e',
+              sun:        '#f5a623',
+              sunlight:   '#ffc84a',
+              gray:       '#8a9ab0',
+              lightbg:    '#f4f7fb',
+            }
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            body:    ['DM Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;color:#1e3a5f;background:#fff;overflow-x:hidden}
+    h1,h2,h3,h4,h5{font-family:'Syne',sans-serif}
+    :root{
+      --green:#7ab648;--dgreen:#5a8c30;--navy:#1e3a5f;--navyl:#2b4f7e;
+      --sun:#f5a623;--sunl:#ffc84a;--gray:#8a9ab0;--lightbg:#f4f7fb;
+    }
+    /* Reveal animations */
+    .reveal{opacity:0;transform:translateY(40px);transition:opacity .75s ease,transform .75s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .75s ease,transform .75s ease}
+    .reveal-left.visible{opacity:1;transform:translateX(0)}
+    .reveal-right{opacity:0;transform:translateX(40px);transition:opacity .75s ease,transform .75s ease}
+    .reveal-right.visible{opacity:1;transform:translateX(0)}
+    /* Nav */
+    nav{transition:background .3s,box-shadow .3s}
+    nav.scrolled{background:rgba(30,58,95,.97)!important;box-shadow:0 4px 30px rgba(0,0,0,.25)}
+    /* Hero */
+    .hero-bg{background:linear-gradient(135deg,#0d2240 0%,#1e3a5f 45%,#2b4f7e 100%);position:relative;overflow:hidden}
+    .hero-bg::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cdefs%3E%3CradialGradient id='a' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0' stop-color='%23f5a623' stop-opacity='0.18'/%3E%3Cstop offset='100%25' stop-color='%23f5a623' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cellipse cx='300' cy='300' rx='300' ry='300' fill='url(%23a)'/%3E%3C/svg%3E") right top/700px no-repeat;pointer-events:none}
+    .sun-icon{animation:spin-slow 18s linear infinite;transform-origin:center}
+    @keyframes spin-slow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    .pulse-ring{animation:pulse-ring 2.5s ease-out infinite}
+    @keyframes pulse-ring{0%{transform:scale(.95);opacity:.7}70%{transform:scale(1.15);opacity:0}100%{transform:scale(.95);opacity:0}}
+    /* Gradient text */
+    .text-gradient{background:linear-gradient(90deg,var(--green) 0%,var(--sunl) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    /* Buttons */
+    .btn-primary{background:linear-gradient(135deg,var(--green),var(--dgreen));color:#fff;font-weight:600;border-radius:9999px;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 20px rgba(122,182,72,.4)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(122,182,72,.55)}
+    .btn-outline{border:2px solid rgba(255,255,255,.55);color:#fff;border-radius:9999px;font-weight:600;transition:background .2s,border-color .2s}
+    .btn-outline:hover{background:rgba(255,255,255,.12);border-color:#fff}
+    /* Cards */
+    .benefit-card{background:#fff;border-radius:20px;border:1px solid rgba(30,58,95,.08);transition:transform .3s,box-shadow .3s;box-shadow:0 2px 16px rgba(30,58,95,.07)}
+    .benefit-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(30,58,95,.14)}
+    .system-card{border-radius:24px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+    .system-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(30,58,95,.18)}
+    .system-card.featured{box-shadow:0 12px 40px rgba(122,182,72,.35);border:2px solid var(--green)}
+    /* Calc */
+    .calc-section{background:linear-gradient(135deg,var(--navy) 0%,#0d2240 100%)}
+    input[type=range]{accent-color:var(--green)}
+    .result-bar{height:8px;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--sunl))}
+    /* Gallery */
+    .gallery-item{border-radius:16px;overflow:hidden;position:relative}
+    .gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(30,58,95,.75) 0%,transparent 50%);opacity:0;transition:opacity .3s}
+    .gallery-item:hover::after{opacity:1}
+    .gallery-item img{transition:transform .4s;width:100%;height:100%;object-fit:cover}
+    .gallery-item:hover img{transform:scale(1.05)}
+    /* Testimonials */
+    .testimonial-card{background:#fff;border-radius:24px;box-shadow:0 4px 30px rgba(30,58,95,.09);border:1px solid rgba(30,58,95,.07);transition:transform .3s}
+    .testimonial-card:hover{transform:translateY(-4px)}
+    .stars{color:var(--sun)}
+    /* CTA */
+    .cta-section{background:linear-gradient(135deg,var(--green) 0%,var(--dgreen) 100%);position:relative;overflow:hidden}
+    .cta-section::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08)}
+    .cta-section::after{content:'';position:absolute;bottom:-80px;left:-40px;width:250px;height:250px;border-radius:50%;background:rgba(255,255,255,.06)}
+    /* Form */
+    .form-input{width:100%;padding:14px 18px;border-radius:12px;border:1.5px solid rgba(30,58,95,.15);background:var(--lightbg);font-family:'DM Sans',sans-serif;font-size:15px;color:var(--navy);transition:border-color .2s,box-shadow .2s;outline:none}
+    .form-input:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(122,182,72,.12)}
+    .form-label{font-size:13px;font-weight:600;color:var(--navyl);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;display:block}
+    /* WhatsApp */
+    .whatsapp-btn{position:fixed;bottom:28px;right:28px;z-index:999;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,.45);transition:transform .2s,box-shadow .2s;animation:wa-pulse 2.5s infinite}
+    .whatsapp-btn:hover{transform:scale(1.12);box-shadow:0 10px 32px rgba(37,211,102,.6)}
+    @keyframes wa-pulse{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.45)}50%{box-shadow:0 6px 36px rgba(37,211,102,.7)}}
+    footer{background:#0d2240}
+    /* Mobile menu */
+    #mobile-menu{transition:max-height .3s ease,opacity .3s ease;max-height:0;opacity:0;overflow:hidden}
+    #mobile-menu.open{max-height:400px;opacity:1}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+    /* Calculator extras */
+    .calc-info-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(122,182,72,.15);border:1px solid rgba(122,182,72,.3);color:#9cce5f;font-size:11px;font-weight:600}
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 py-4 px-6 flex items-center justify-between bg-transparent">
+  <a href="#" class="flex items-center">
+    <svg width="199" height="44" viewBox="0 0 199 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="31" font-family="Syne,sans-serif" font-weight="800" font-size="33" fill="#7ab648">ERA</text>
+      <text x="118" y="31" font-family="Syne,sans-serif" font-weight="700" font-size="22" fill="#ffffff">S</text>
+      <circle cx="141" cy="24" r="7.5" fill="#f5a623" opacity="0.92"/>
+      <text x="148" y="31" font-family="Syne,sans-serif" font-weight="700" font-size="22" fill="#ffffff">LAR</text>
+      <text x="61" y="43" font-family="DM Sans,sans-serif" font-size="9.5" letter-spacing="4.5" fill="#8a9ab0">ENERGY</text>
+    </svg>
+  </a>
+  <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-white/80">
+    <a href="#beneficios" class="hover:text-solar-green transition-colors">Beneficios</a>
+    <a href="#como-funciona" class="hover:text-solar-green transition-colors">Cómo funciona</a>
+    <a href="#sistemas" class="hover:text-solar-green transition-colors">Sistemas</a>
+    <a href="#proyectos" class="hover:text-solar-green transition-colors">Proyectos</a>
+    <a href="#contacto" class="hover:text-solar-green transition-colors">Contacto</a>
+  </div>
+  <a href="#contacto" class="hidden md:block btn-primary px-6 py-2.5 text-sm">Cotización Gratis</a>
+  <button class="md:hidden text-white" onclick="document.getElementById('mobile-menu').classList.toggle('open')">
+    <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+</nav>
+<div id="mobile-menu" class="fixed top-16 left-0 right-0 z-40 px-6 pb-4" style="background:rgba(30,58,95,.98)">
+  <div class="flex flex-col gap-4 pt-4 text-white text-sm font-semibold">
+    <a href="#beneficios" onclick="document.getElementById('mobile-menu').classList.remove('open')">Beneficios</a>
+    <a href="#como-funciona" onclick="document.getElementById('mobile-menu').classList.remove('open')">Cómo funciona</a>
+    <a href="#sistemas" onclick="document.getElementById('mobile-menu').classList.remove('open')">Sistemas</a>
+    <a href="#proyectos" onclick="document.getElementById('mobile-menu').classList.remove('open')">Proyectos</a>
+    <a href="#contacto" onclick="document.getElementById('mobile-menu').classList.remove('open')">Contacto</a>
+    <a href="#contacto" class="btn-primary text-center py-3 rounded-full" onclick="document.getElementById('mobile-menu').classList.remove('open')">Cotización Gratis</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero-bg min-h-screen flex items-center relative pt-24 pb-16">
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none"></div>
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center w-full">
+    <div>
+      <div class="inline-flex items-center gap-2 border rounded-full px-4 py-2 mb-6" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)">
+        <span style="width:8px;height:8px;border-radius:50%;background:#7ab648;display:inline-block;animation:pulse 2s infinite"></span>
+        <span class="text-white/90 text-sm font-medium">Instaladores certificados en Panamá</span>
+      </div>
+      <h1 class="text-5xl md:text-6xl font-display font-extrabold text-white leading-tight mb-6">
+        Reduce tu factura<br/>eléctrica hasta
+        <span class="text-gradient"> 80%</span><br/>con energía solar
+      </h1>
+      <p class="text-white/70 text-lg leading-relaxed mb-10 max-w-lg">Instalamos sistemas solares a medida para hogares y empresas. Tecnología de punta, garantía extendida y financiamiento disponible.</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#contacto" class="btn-primary px-8 py-4 text-base inline-block">☀️ Solicitar Cotización</a>
+        <a href="#calculadora" class="btn-outline px-8 py-4 text-base inline-block">📊 Calcular Ahorro</a>
+      </div>
+      <div class="flex flex-wrap gap-6 mt-10">
+        <div class="text-center">
+          <div class="text-3xl font-display font-bold" style="color:var(--green)">+500</div>
+          <div class="text-white/60 text-xs mt-1">Instalaciones</div>
+        </div>
+        <div class="w-px" style="background:rgba(255,255,255,.2)"></div>
+        <div class="text-center">
+          <div class="text-3xl font-display font-bold" style="color:var(--sunl)">10 años</div>
+          <div class="text-white/60 text-xs mt-1">Garantía</div>
+        </div>
+        <div class="w-px" style="background:rgba(255,255,255,.2)"></div>
+        <div class="text-center">
+          <div class="text-3xl font-display font-bold text-white">98%</div>
+          <div class="text-white/60 text-xs mt-1">Clientes felices</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated SVG Solar Illustration -->
+    <div class="flex justify-center items-center relative">
+      <div style="position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,.18) 0%,transparent 70%)"></div>
+      <svg viewBox="0 0 320 320" width="320" height="320" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="160" cy="160" r="140" fill="none" stroke="rgba(245,166,35,.15)" stroke-width="2" class="pulse-ring"/>
+        <circle cx="160" cy="160" r="120" fill="none" stroke="rgba(122,182,72,.2)" stroke-width="1" stroke-dasharray="6 6"/>
+        <g class="sun-icon">
+          <line x1="160" y1="30" x2="160" y2="10" stroke="#f5a623" stroke-width="3" stroke-linecap="round"/>
+          <line x1="225" y1="55" x2="238" y2="42" stroke="#f5a623" stroke-width="3" stroke-linecap="round"/>
+          <line x1="270" y1="130" x2="290" y2="130" stroke="#f5a623" stroke-width="3" stroke-linecap="round"/>
+          <line x1="265" y1="200" x2="280" y2="212" stroke="#f5a623" stroke-width="3" stroke-linecap="round"/>
+          <line x1="225" y1="265" x2="238" y2="278" stroke="#f5a623" stroke-width="3" stroke-linecap="round"/>
+          <line x1="160" y1="290" x2="160" y2="310" stroke="#f5a623" stroke-width="3" stroke-linecap="round"/>
+          <line x1="95" y1="265" x2="82" y2="278" stroke="#f5a623" stroke-width="3" stroke-linecap="round"/>
+          <line x1="55" y1="200" x2="40" y2="212" stroke="#f5a623" stroke-width="3" stroke-linecap="round"/>
+          <line x1="50" y1="130" x2="30" y2="130" stroke="#f5a623" stroke-width="3" stroke-linecap="round"/>
+          <line x1="95" y1="55" x2="82" y2="42" stroke="#f5a623" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <circle cx="160" cy="160" r="90" fill="#1e3a5f" stroke="#2b4f7e" stroke-width="2"/>
+        <g stroke="rgba(255,255,255,.22)" stroke-width="1">
+          <line x1="100" y1="130" x2="220" y2="130"/>
+          <line x1="100" y1="160" x2="220" y2="160"/>
+          <line x1="100" y1="190" x2="220" y2="190"/>
+          <line x1="130" y1="100" x2="130" y2="220"/>
+          <line x1="160" y1="100" x2="160" y2="220"/>
+          <line x1="190" y1="100" x2="190" y2="220"/>
+        </g>
+        <path d="M 115 160 A 45 45 0 0 1 205 160 Z" fill="#f5a623" opacity="0.88"/>
+        <text x="160" y="182" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="28" fill="white" opacity="0.92">ERA</text>
+      </svg>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:-1px;left:0;right:0">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="py-12" style="background:var(--lightbg)">
+  <div class="max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <div class="reveal"><div class="text-4xl font-display font-bold" style="color:var(--green)">+500</div><div class="text-sm mt-1" style="color:var(--gray)">Proyectos instalados</div></div>
+    <div class="reveal" style="transition-delay:.1s"><div class="text-4xl font-display font-bold" style="color:var(--navy)">80%</div><div class="text-sm mt-1" style="color:var(--gray)">Ahorro promedio</div></div>
+    <div class="reveal" style="transition-delay:.2s"><div class="text-4xl font-display font-bold" style="color:var(--sun)">10 años</div><div class="text-sm mt-1" style="color:var(--gray)">Garantía de servicio</div></div>
+    <div class="reveal" style="transition-delay:.3s"><div class="text-4xl font-display font-bold" style="color:var(--navy)">24/7</div><div class="text-sm mt-1" style="color:var(--gray)">Soporte técnico</div></div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section id="beneficios" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <div class="inline-block text-sm font-semibold uppercase tracking-widest px-4 py-1 rounded-full mb-4" style="background:rgba(122,182,72,.1);color:var(--green)">Por qué elegirnos</div>
+      <h2 class="text-4xl md:text-5xl font-display font-bold" style="color:var(--navy)">Beneficios de la<br/><span class="text-gradient">Energía Solar</span></h2>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="benefit-card p-8 reveal" style="transition-delay:0s">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5" style="background:rgba(122,182,72,.1)">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7ab648" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-3" style="color:var(--navy)">Ahorro en Electricidad</h3>
+        <p style="color:var(--gray)" class="leading-relaxed text-sm">Reduce tu factura eléctrica hasta un 80% desde el primer mes de instalación.</p>
+        <div class="mt-4 text-2xl font-display font-bold" style="color:var(--green)">-80%</div>
+      </div>
+      <div class="benefit-card p-8 reveal" style="transition-delay:.1s">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5" style="background:rgba(30,58,95,.1)">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="2"><path d="M3 3l18 18M10.5 6A7 7 0 0 1 19 14.5M6.5 6.5A7 7 0 0 0 5 11a7 7 0 0 0 7 7 7 7 0 0 0 4.5-1.5"/><path d="M12 7v5l3 3"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-3" style="color:var(--navy)">Energía Limpia</h3>
+        <p style="color:var(--gray)" class="leading-relaxed text-sm">Contribuye al medio ambiente con energía 100% renovable y reduce tu huella de carbono.</p>
+        <div class="mt-4 text-2xl font-display font-bold" style="color:var(--navyl)">0 CO₂</div>
+      </div>
+      <div class="benefit-card p-8 reveal" style="transition-delay:.2s">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5" style="background:rgba(245,166,35,.1)">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-3" style="color:var(--navy)">Independencia Energética</h3>
+        <p style="color:var(--gray)" class="leading-relaxed text-sm">Deja de depender de la red eléctrica. Con baterías, tienes energía incluso de noche.</p>
+        <div class="mt-4 text-2xl font-display font-bold" style="color:var(--sun)">24/7</div>
+      </div>
+      <div class="benefit-card p-8 reveal" style="transition-delay:.3s">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5" style="background:rgba(90,140,48,.1)">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5a8c30" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-3" style="color:var(--navy)">Aumenta Valor Propiedad</h3>
+        <p style="color:var(--gray)" class="leading-relaxed text-sm">Una instalación solar incrementa el valor de tu inmueble entre un 15% y 25%.</p>
+        <div class="mt-4 text-2xl font-display font-bold" style="color:var(--dgreen)">+20%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section id="como-funciona" class="py-24" style="background:var(--lightbg)">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <div class="inline-block text-sm font-semibold uppercase tracking-widest px-4 py-1 rounded-full mb-4" style="background:rgba(30,58,95,.08);color:var(--navy)">Proceso simple</div>
+      <h2 class="text-4xl md:text-5xl font-display font-bold" style="color:var(--navy)">¿Cómo <span class="text-gradient">Funciona?</span></h2>
+      <p style="color:var(--gray)" class="mt-4 max-w-lg mx-auto">De la evaluación a tu primer ahorro en solo 4 pasos.</p>
+    </div>
+    <div class="grid md:grid-cols-4 gap-8">
+      <div class="text-center reveal" style="transition-delay:0s">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center text-white font-display font-bold text-xl mx-auto" style="background:linear-gradient(135deg,var(--green),var(--dgreen))">1</div>
+        <div class="mt-6 w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-4" style="background:rgba(122,182,72,.1)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7ab648" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-2" style="color:var(--navy)">Evaluación Gratuita</h3>
+        <p style="color:var(--gray)" class="text-sm leading-relaxed">Analizamos tu consumo, ubicación y necesidades sin costo.</p>
+      </div>
+      <div class="text-center reveal" style="transition-delay:.15s">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center text-white font-display font-bold text-xl mx-auto" style="background:linear-gradient(135deg,var(--sun),#e08800)">2</div>
+        <div class="mt-6 w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-4" style="background:rgba(245,166,35,.1)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-2" style="color:var(--navy)">Diseño del Sistema</h3>
+        <p style="color:var(--gray)" class="text-sm leading-relaxed">Diseñamos un sistema 100% personalizado para maximizar tu ahorro.</p>
+      </div>
+      <div class="text-center reveal" style="transition-delay:.3s">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center text-white font-display font-bold text-xl mx-auto" style="background:linear-gradient(135deg,var(--navyl),var(--navy))">3</div>
+        <div class="mt-6 w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-4" style="background:rgba(30,58,95,.08)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-2" style="color:var(--navy)">Instalación Profesional</h3>
+        <p style="color:var(--gray)" class="text-sm leading-relaxed">Nuestro equipo certificado instala tu sistema en 1–2 días.</p>
+      </div>
+      <div class="text-center reveal" style="transition-delay:.45s">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center text-white font-display font-bold text-xl mx-auto" style="background:linear-gradient(135deg,#5a8c30,#3d6b1e)">4</div>
+        <div class="mt-6 w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-4" style="background:rgba(90,140,48,.1)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5a8c30" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-2" style="color:var(--navy)">¡Empieza a Ahorrar!</h3>
+        <p style="color:var(--gray)" class="text-sm leading-relaxed">Desde el primer día tu medidor corre a tu favor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SISTEMAS -->
+<section id="sistemas" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <div class="inline-block text-sm font-semibold uppercase tracking-widest px-4 py-1 rounded-full mb-4" style="background:rgba(245,166,35,.1);color:var(--sun)">Soluciones</div>
+      <h2 class="text-4xl md:text-5xl font-display font-bold" style="color:var(--navy)">Tipos de <span class="text-gradient">Sistemas</span></h2>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="system-card bg-white border shadow-md reveal" style="border-color:rgba(30,58,95,.08);transition-delay:0s">
+        <div class="h-40 flex items-center justify-center" style="background:linear-gradient(135deg,#e8f5d5,#d0ebb0)">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M32 8 L56 28 L56 56 L8 56 L8 28 Z" fill="#7ab648" opacity=".9"/><rect x="24" y="38" width="16" height="18" fill="white" opacity=".8"/><rect x="20" y="22" width="24" height="14" rx="2" fill="#1e3a5f" opacity=".7"/><line x1="32" y1="22" x2="32" y2="36" stroke="rgba(255,255,255,.5)" stroke-width="1"/><line x1="20" y1="29" x2="44" y2="29" stroke="rgba(255,255,255,.5)" stroke-width="1"/></svg>
+        </div>
+        <div class="p-6">
+          <div class="text-xs font-semibold uppercase tracking-wider mb-2" style="color:var(--green)">Residencial</div>
+          <h3 class="font-display font-bold text-lg mb-2" style="color:var(--navy)">Sistema para Hogar</h3>
+          <p style="color:var(--gray)" class="text-sm leading-relaxed mb-4">Ideal para casas y apartamentos. Desde 3 kWp hasta 20 kWp.</p>
+          <ul class="text-sm space-y-1.5 mb-5">
+            <li class="flex gap-2"><span style="color:var(--green)">✓</span>Paneles de alta eficiencia</li>
+            <li class="flex gap-2"><span style="color:var(--green)">✓</span>Monitoreo en tiempo real</li>
+            <li class="flex gap-2"><span style="color:var(--green)">✓</span>Garantía 25 años panel</li>
+          </ul>
+          <a href="#contacto" class="block text-center py-2.5 rounded-full text-sm font-semibold" style="background:rgba(122,182,72,.1);color:var(--green)">Ver más →</a>
+        </div>
+      </div>
+      <div class="system-card bg-white border shadow-md reveal" style="border-color:rgba(30,58,95,.08);transition-delay:.1s">
+        <div class="h-40 flex items-center justify-center" style="background:linear-gradient(135deg,#d0dff0,#b0c8e8)">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><rect x="8" y="20" width="48" height="36" rx="3" fill="#1e3a5f" opacity=".85"/><rect x="8" y="14" width="48" height="10" rx="2" fill="#2b4f7e"/><rect x="14" y="28" width="8" height="10" fill="white" opacity=".5"/><rect x="28" y="28" width="8" height="10" fill="white" opacity=".5"/><rect x="42" y="28" width="8" height="10" fill="white" opacity=".5"/><rect x="12" y="6" width="40" height="12" rx="2" fill="#f5a623" opacity=".8"/><line x1="32" y1="6" x2="32" y2="18" stroke="rgba(255,255,255,.5)" stroke-width="1"/><line x1="12" y1="12" x2="52" y2="12" stroke="rgba(255,255,255,.5)" stroke-width="1"/></svg>
+        </div>
+        <div class="p-6">
+          <div class="text-xs font-semibold uppercase tracking-wider mb-2" style="color:var(--navyl)">Comercial</div>
+          <h3 class="font-display font-bold text-lg mb-2" style="color:var(--navy)">Sistema Empresarial</h3>
+          <p style="color:var(--gray)" class="text-sm leading-relaxed mb-4">Para negocios y empresas. Desde 20 kWp hasta 500 kWp.</p>
+          <ul class="text-sm space-y-1.5 mb-5">
+            <li class="flex gap-2"><span style="color:var(--navyl)">✓</span>Optimización de demanda</li>
+            <li class="flex gap-2"><span style="color:var(--navyl)">✓</span>Reducción de potencia</li>
+            <li class="flex gap-2"><span style="color:var(--navyl)">✓</span>ROI en 3–5 años</li>
+          </ul>
+          <a href="#contacto" class="block text-center py-2.5 rounded-full text-sm font-semibold" style="background:rgba(30,58,95,.08);color:var(--navyl)">Ver más →</a>
+        </div>
+      </div>
+      <div class="system-card featured bg-white reveal" style="transition-delay:.2s">
+        <div class="h-40 flex items-center justify-center relative" style="background:linear-gradient(135deg,var(--navy),var(--navyl))">
+          <div class="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full text-white" style="background:var(--green)">⭐ Popular</div>
+          <svg width="60" height="60" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="24" fill="rgba(122,182,72,.15)" stroke="#7ab648" stroke-width="2"/><path d="M20 40 L32 20 L44 40 Z" fill="#7ab648" opacity=".9"/><circle cx="32" cy="32" r="8" fill="rgba(245,166,35,.85)"/><path d="M27 32 L32 24 L37 32 L32 40 Z" fill="white" opacity=".7"/></svg>
+        </div>
+        <div class="p-6">
+          <div class="text-xs font-semibold uppercase tracking-wider mb-2" style="color:var(--green)">Híbrido</div>
+          <h3 class="font-display font-bold text-lg mb-2" style="color:var(--navy)">Sistema Híbrido</h3>
+          <p style="color:var(--gray)" class="text-sm leading-relaxed mb-4">Conectado a la red y con batería de respaldo. Máxima eficiencia.</p>
+          <ul class="text-sm space-y-1.5 mb-5">
+            <li class="flex gap-2"><span style="color:var(--green)">✓</span>Red + batería integradas</li>
+            <li class="flex gap-2"><span style="color:var(--green)">✓</span>Sin interrupciones</li>
+            <li class="flex gap-2"><span style="color:var(--green)">✓</span>App de monitoreo</li>
+          </ul>
+          <a href="#contacto" class="btn-primary block text-center py-2.5 rounded-full text-sm">Cotizar ahora</a>
+        </div>
+      </div>
+      <div class="system-card bg-white border shadow-md reveal" style="border-color:rgba(30,58,95,.08);transition-delay:.3s">
+        <div class="h-40 flex items-center justify-center" style="background:linear-gradient(135deg,#fff4d0,#ffe8a0)">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><rect x="14" y="18" width="32" height="44" rx="4" fill="#f5a623" opacity=".85"/><rect x="22" y="12" width="16" height="8" rx="2" fill="#e08800"/><rect x="18" y="24" width="24" height="4" fill="white" opacity=".5" rx="2"/><rect x="18" y="32" width="24" height="4" fill="white" opacity=".5" rx="2"/><rect x="18" y="40" width="24" height="4" fill="white" opacity=".5" rx="2"/><path d="M32 48 L28 56 L30 56 L28 62 L36 52 L34 52 L36 48 Z" fill="white" opacity=".8"/></svg>
+        </div>
+        <div class="p-6">
+          <div class="text-xs font-semibold uppercase tracking-wider mb-2" style="color:var(--sun)">Con Baterías</div>
+          <h3 class="font-display font-bold text-lg mb-2" style="color:var(--navy)">Sistema Off-Grid</h3>
+          <p style="color:var(--gray)" class="text-sm leading-relaxed mb-4">Independencia total. Almacena energía y úsala cuando la necesites.</p>
+          <ul class="text-sm space-y-1.5 mb-5">
+            <li class="flex gap-2"><span style="color:var(--sun)">✓</span>Baterías LiFePO4</li>
+            <li class="flex gap-2"><span style="color:var(--sun)">✓</span>Sin cortes eléctricos</li>
+            <li class="flex gap-2"><span style="color:var(--sun)">✓</span>Vida útil 15+ años</li>
+          </ul>
+          <a href="#contacto" class="block text-center py-2.5 rounded-full text-sm font-semibold" style="background:rgba(245,166,35,.1);color:var(--sun)">Ver más →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section id="calculadora" class="calc-section py-24">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-12 reveal">
+      <div class="inline-block text-sm font-semibold uppercase tracking-widest px-4 py-1 rounded-full mb-4" style="background:rgba(122,182,72,.2);color:#9cce5f">Herramienta gratuita</div>
+      <h2 class="text-4xl md:text-5xl font-display font-bold text-white">Calcula tu <span class="text-gradient">Ahorro Solar</span></h2>
+      <p class="text-white/60 mt-4">Obtén una estimación instantánea personalizada según tu tipo de propiedad.</p>
+    </div>
+    <div class="rounded-3xl p-8 md:p-10 reveal" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px)">
+      <div class="grid md:grid-cols-2 gap-10">
+        <!-- LEFT: Inputs -->
+        <div class="space-y-6">
+
+          <!-- Consumo -->
+          <div>
+            <label class="form-label text-white/70">Consumo mensual (kWh): <span id="consumo-val" class="text-white font-bold">400</span> kWh</label>
+            <input type="range" min="100" max="5000" value="400" step="50" id="consumo" oninput="calcSolar()" class="w-full h-2 rounded-full cursor-pointer mt-2"/>
+            <div class="flex justify-between text-white/30 text-xs mt-1"><span>100 kWh</span><span>5,000 kWh</span></div>
+          </div>
+
+          <!-- Ciudad -->
+          <div>
+            <label class="form-label text-white/70">Ciudad</label>
+            <select id="ciudad" onchange="calcSolar()" class="form-input" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff">
+              <option value="1.00" style="color:#000">Ciudad de Panamá</option>
+              <option value="0.95" style="color:#000">Colón</option>
+              <option value="1.05" style="color:#000">David (Chiriquí)</option>
+              <option value="0.90" style="color:#000">Bocas del Toro</option>
+              <option value="1.02" style="color:#000">Penonomé</option>
+              <option value="1.00" style="color:#000">Santiago</option>
+            </select>
+          </div>
+
+          <!-- Tipo de propiedad -->
+          <div>
+            <label class="form-label text-white/70">Tipo de propiedad</label>
+            <div class="grid grid-cols-3 gap-3">
+              <button onclick="setProp('casa',this)" class="prop-btn py-3 px-1 rounded-xl text-xs font-semibold border transition-all leading-tight" style="background:rgba(122,182,72,.25);border-color:#7ab648;color:#9cce5f">🏠<br/>Casa<br/><span style="font-weight:400;opacity:.8">1,400 kWh/kWp</span></button>
+              <button onclick="setProp('comercio',this)" class="prop-btn py-3 px-1 rounded-xl text-xs font-semibold border transition-all leading-tight" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.6)">🏢<br/>Comercio/Ind.<br/><span style="font-weight:400;opacity:.8">1,500 kWh/kWp</span></button>
+              <button onclick="setProp('planta',this)" class="prop-btn py-3 px-1 rounded-xl text-xs font-semibold border transition-all leading-tight" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.6)">⚡<br/>Planta Solar<br/><span style="font-weight:400;opacity:.8">1,700 kWh/kWp</span></button>
+            </div>
+          </div>
+
+          <!-- % Cobertura -->
+          <div>
+            <label class="form-label text-white/70">% de factura a cubrir: <span id="coverage-val" class="text-white font-bold">80%</span></label>
+            <input type="range" min="25" max="100" value="80" step="5" id="coverage" oninput="calcSolar()" class="w-full h-2 rounded-full cursor-pointer mt-2"/>
+            <div class="flex justify-between text-white/30 text-xs mt-1"><span>25%</span><span>100%</span></div>
+          </div>
+
+          <!-- Panel badge -->
+          <div class="flex items-center gap-3 pt-1">
+            <span class="calc-info-badge">🔲 Panel 625W</span>
+            <span class="calc-info-badge">📐 ~2.7m² por panel</span>
+          </div>
+        </div>
+
+        <!-- RIGHT: Results -->
+        <div class="flex flex-col justify-center space-y-4">
+
+          <!-- Sistema recomendado -->
+          <div class="rounded-2xl p-5" style="background:rgba(122,182,72,.12);border:1px solid rgba(122,182,72,.3)">
+            <div class="text-white/60 text-sm mb-1">Sistema recomendado</div>
+            <div id="res-sistema" class="text-3xl font-display font-bold" style="color:#9cce5f">—</div>
+          </div>
+
+          <!-- Paneles y área -->
+          <div class="rounded-2xl p-5" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)">
+            <div class="text-white/50 text-xs mb-3">Paneles de 625W · ~2.7 m² por panel</div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <div class="text-white/50 text-xs mb-1">N° de paneles est.</div>
+                <div id="res-paneles" class="text-2xl font-display font-bold text-white">—</div>
+              </div>
+              <div>
+                <div class="text-white/50 text-xs mb-1">Área requerida est.</div>
+                <div id="res-area" class="text-2xl font-display font-bold text-white">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ahorro -->
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-2xl p-4" style="background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.2)">
+              <div class="text-white/50 text-xs mb-1">Ahorro mensual est.</div>
+              <div id="res-mensual" class="text-2xl font-display font-bold" style="color:var(--sunl)">—</div>
+            </div>
+            <div class="rounded-2xl p-4" style="background:rgba(30,58,95,.5);border:1px solid rgba(255,255,255,.1)">
+              <div class="text-white/50 text-xs mb-1">Ahorro anual est.</div>
+              <div id="res-anual" class="text-2xl font-display font-bold text-white">—</div>
+            </div>
+          </div>
+
+          <!-- Inversión y recuperación -->
+          <div class="rounded-2xl p-5" style="background:rgba(122,182,72,.08);border:1px solid rgba(122,182,72,.25)">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <div class="text-white/50 text-xs mb-1">Inversión aprox.</div>
+                <div id="res-costo" class="text-2xl font-display font-bold text-white">—</div>
+                <div id="res-costo-ref" class="text-white/30 text-xs mt-1"></div>
+              </div>
+              <div>
+                <div class="text-white/50 text-xs mb-1">Recuperación est.</div>
+                <div id="res-roi" class="text-2xl font-display font-bold" style="color:#9cce5f">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Barra de cobertura -->
+          <div class="rounded-2xl p-4" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)">
+            <div class="flex justify-between text-xs text-white/50 mb-2"><span>% de factura cubierta</span><span id="res-pct">80%</span></div>
+            <div style="background:rgba(255,255,255,.1);height:8px;border-radius:999px"><div id="res-bar" class="result-bar" style="width:80%"></div></div>
+          </div>
+
+          <a href="#contacto" class="btn-primary text-center py-4 rounded-full font-semibold block">Solicitar cotización exacta →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <p class="text-center text-white/30 text-xs mt-6">* Estimaciones referenciales. Los valores reales dependen de la tarifa eléctrica, tipo de inversor, orientación y condiciones del sitio. Solicita una cotización formal para datos precisos.</p>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12 reveal">
+      <div class="inline-block text-sm font-semibold uppercase tracking-widest px-4 py-1 rounded-full mb-4" style="background:rgba(122,182,72,.1);color:var(--green)">Nuestro trabajo</div>
+      <h2 class="text-4xl md:text-5xl font-display font-bold" style="color:var(--navy)">Proyectos <span class="text-gradient">Realizados</span></h2>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <div class="gallery-item col-span-2 md:col-span-1 reveal" style="height:260px;transition-delay:0s">
+        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600&q=80" alt="Instalación residencial ERA Solar"/>
+      </div>
+      <div class="gallery-item reveal" style="height:260px;transition-delay:.1s">
+        <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?w=600&q=80" alt="Proyecto comercial ERA Solar"/>
+      </div>
+      <div class="gallery-item reveal" style="height:260px;transition-delay:.2s">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Sistema solar ERA"/>
+      </div>
+      <div class="gallery-item reveal" style="height:260px;transition-delay:.3s">
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80" alt="Paneles industriales ERA Solar"/>
+      </div>
+      <div class="gallery-item col-span-2 reveal" style="height:260px;transition-delay:.4s">
+        <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=900&q=80" alt="Granja solar ERA Energy"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="py-24" style="background:var(--lightbg)">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12 reveal">
+      <div class="inline-block text-sm font-semibold uppercase tracking-widest px-4 py-1 rounded-full mb-4" style="background:rgba(245,166,35,.1);color:var(--sun)">Clientes satisfechos</div>
+      <h2 class="text-4xl md:text-5xl font-display font-bold" style="color:var(--navy)">Lo que dicen <span class="text-gradient">nuestros clientes</span></h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-7">
+      <div class="testimonial-card p-8 reveal" style="transition-delay:0s">
+        <div class="stars text-xl mb-4">★★★★★</div>
+        <p style="color:var(--gray)" class="leading-relaxed mb-6 italic">"Increíble servicio. Mi factura bajó de $280 a solo $45 al mes. La instalación fue rápida y el equipo muy profesional. Recomiendo ERA Solar al 100%."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg" style="background:linear-gradient(135deg,var(--green),var(--dgreen))">MR</div>
+          <div><div class="font-display font-bold text-sm" style="color:var(--navy)">María Rodríguez</div><div class="text-xs" style="color:var(--gray)">Propietaria · Ciudad de Panamá</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card p-8 reveal" style="transition-delay:.15s">
+        <div class="stars text-xl mb-4">★★★★★</div>
+        <p style="color:var(--gray)" class="leading-relaxed mb-6 italic">"Instalamos un sistema de 50 kWp en nuestro local comercial. En 4 años recuperamos la inversión completa. ERA Solar fue nuestra mejor decisión empresarial."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg" style="background:linear-gradient(135deg,var(--navy),var(--navyl))">CJ</div>
+          <div><div class="font-display font-bold text-sm" style="color:var(--navy)">Carlos Jiménez</div><div class="text-xs" style="color:var(--gray)">Empresario · David, Chiriquí</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card p-8 reveal" style="transition-delay:.3s">
+        <div class="stars text-xl mb-4">★★★★★</div>
+        <p style="color:var(--gray)" class="leading-relaxed mb-6 italic">"Tenía dudas al principio pero el equipo me explicó todo con paciencia. Hoy genero mi propia energía y vendo el excedente a la red."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg" style="background:linear-gradient(135deg,var(--sun),#e08800)">AL</div>
+          <div><div class="font-display font-bold text-sm" style="color:var(--navy)">Ana López</div><div class="text-xs" style="color:var(--gray)">Arquitecta · Penonomé</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section py-20">
+  <div class="max-w-4xl mx-auto px-6 text-center relative z-10 reveal">
+    <h2 class="text-4xl md:text-5xl font-display font-extrabold text-white mb-6">¿Listo para generar<br/>tu propia energía?</h2>
+    <p class="text-white/80 text-lg mb-10 max-w-xl mx-auto">Solicita hoy tu evaluación gratuita y sin compromiso. Un experto te contactará en menos de 24 horas.</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="#contacto" class="inline-block px-10 py-4 rounded-full font-bold text-base bg-white shadow-lg hover:shadow-xl transition-all hover:-translate-y-1" style="color:var(--green)">Evaluación Gratuita ☀️</a>
+      <a href="tel:+50766553694" class="inline-block px-10 py-4 rounded-full font-bold text-base text-white btn-outline">📞 Llamar ahora</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+    <div class="reveal-left">
+      <div class="inline-block text-sm font-semibold uppercase tracking-widest px-4 py-1 rounded-full mb-4" style="background:rgba(122,182,72,.1);color:var(--green)">Contáctanos</div>
+      <h2 class="text-4xl md:text-5xl font-display font-bold mb-6" style="color:var(--navy)">Solicita tu<br/><span class="text-gradient">Cotización Gratis</span></h2>
+      <p style="color:var(--gray)" class="leading-relaxed mb-8">Completa el formulario y un especialista en energía solar te contactará en menos de 24 horas con una propuesta personalizada.</p>
+      <div class="space-y-5">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(122,182,72,.1)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7ab648" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="font-semibold text-sm" style="color:var(--navy)">Teléfono / WhatsApp</div>
+            <a href="tel:+50766553694" class="text-sm hover:underline" style="color:var(--gray)">+507 6655-3694</a>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(30,58,95,.08)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="font-semibold text-sm" style="color:var(--navy)">Email</div>
+            <a href="mailto:info@erasolar.com.pa" class="text-sm hover:underline" style="color:var(--gray)">info@erasolar.com.pa</a>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(245,166,35,.1)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div><div class="font-semibold text-sm" style="color:var(--navy)">Ubicación</div><div class="text-sm" style="color:var(--gray)">Ciudad de Panamá, Panamá</div></div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(122,182,72,.1)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7ab648" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <div>
+            <div class="font-semibold text-sm" style="color:var(--navy)">Instagram</div>
+            <a href="https://www.instagram.com/erasolarpa_/" target="_blank" rel="noopener" class="text-sm hover:underline" style="color:var(--gray)">@erasolarpa_</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="rounded-3xl p-8 shadow-xl" style="background:var(--lightbg);border:1px solid rgba(30,58,95,.08)">
+        <form id="contactForm" action="https://formspree.io/f/xjgaornn" method="POST" onsubmit="submitForm(event)">
+          <div class="grid md:grid-cols-2 gap-5 mb-5">
+            <div>
+              <label class="form-label">Nombre completo</label>
+              <input type="text" name="nombre" class="form-input" placeholder="Tu nombre" required/>
+            </div>
+            <div>
+              <label class="form-label">Teléfono</label>
+              <input type="tel" name="telefono" class="form-input" placeholder="+507 6655-3694" required/>
+            </div>
+          </div>
+          <div class="mb-5">
+            <label class="form-label">Correo electrónico</label>
+            <input type="email" name="email" class="form-input" placeholder="tu@email.com" required/>
+          </div>
+          <div class="mb-5">
+            <label class="form-label">Ciudad</label>
+            <select name="ciudad" class="form-input">
+              <option>Ciudad de Panamá</option>
+              <option>Colón</option>
+              <option>David, Chiriquí</option>
+              <option>Bocas del Toro</option>
+              <option>Penonomé</option>
+              <option>Santiago</option>
+              <option>Otra</option>
+            </select>
+          </div>
+          <div class="mb-6">
+            <label class="form-label">Mensaje (opcional)</label>
+            <textarea name="mensaje" class="form-input resize-none" rows="4" placeholder="Cuéntanos sobre tu proyecto, consumo mensual o cualquier pregunta..."></textarea>
+          </div>
+          <!-- Honeypot anti-spam -->
+          <input type="text" name="_gotcha" style="display:none"/>
+          <button type="submit" id="submit-btn" class="btn-primary w-full py-4 rounded-full font-semibold text-base cursor-pointer">Enviar solicitud ☀️</button>
+        </form>
+        <div id="form-success" class="hidden text-center py-8">
+          <div class="text-5xl mb-4">✅</div>
+          <div class="font-display font-bold text-xl mb-2" style="color:var(--navy)">¡Solicitud enviada!</div>
+          <p style="color:var(--gray)">Un especialista te contactará en menos de 24 horas.</p>
+        </div>
+        <div id="form-error" class="hidden text-center py-4">
+          <p style="color:#e53e3e" class="text-sm">Hubo un error al enviar. Por favor intenta de nuevo o escríbenos directamente a <a href="mailto:info@erasolar.com.pa" class="underline">info@erasolar.com.pa</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-16">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-4 gap-10 mb-12">
+      <div class="md:col-span-2">
+        <svg width="160" height="70" viewBox="0 0 160 70" fill="none" class="mb-4">
+          <text x="0" y="32" font-family="Syne,sans-serif" font-weight="800" font-size="34" fill="#7ab648">ERA</text>
+          <text x="64" y="52" font-family="Syne,sans-serif" font-weight="700" font-size="24" fill="#ffffff">S</text>
+          <circle cx="88" cy="44" r="7.5" fill="#f5a623" opacity=".9"/>
+          <text x="95" y="52" font-family="Syne,sans-serif" font-weight="700" font-size="24" fill="#ffffff">LAR</text>
+          <text x="66" y="66" font-family="DM Sans,sans-serif" font-size="10" letter-spacing="9" fill="#8a9ab0">ENERGY</text>
+        </svg>
+        <p class="text-white/50 text-sm leading-relaxed max-w-xs">Instaladores certificados de sistemas fotovoltaicos en Panamá. Comprometidos con un futuro energético sostenible.</p>
+        <div class="flex gap-3 mt-6">
+          <!-- Facebook -->
+          <a href="#" class="w-10 h-10 rounded-xl flex items-center justify-center transition-colors" style="background:rgba(255,255,255,.06);color:rgba(255,255,255,.6)" onmouseenter="this.style.background='rgba(255,255,255,.12)'" onmouseleave="this.style.background='rgba(255,255,255,.06)'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/erasolarpa_/" target="_blank" rel="noopener" class="w-10 h-10 rounded-xl flex items-center justify-center transition-colors" style="background:rgba(255,255,255,.06);color:rgba(255,255,255,.6)" onmouseenter="this.style.background='rgba(255,255,255,.12)'" onmouseleave="this.style.background='rgba(255,255,255,.06)'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <!-- WhatsApp -->
+          <a href="https://wa.me/50766553694?text=Hola%20ERA%20Solar%20Energy!%20Quiero%20información%20sobre%20paneles%20solares." target="_blank" rel="noopener" class="w-10 h-10 rounded-xl flex items-center justify-center transition-colors" style="background:rgba(255,255,255,.06);color:rgba(255,255,255,.6)" onmouseenter="this.style.background='rgba(37,211,102,.2)'" onmouseleave="this.style.background='rgba(255,255,255,.06)'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-display font-bold text-white mb-5">Servicios</h4>
+        <ul class="space-y-3 text-sm text-white/50">
+          <li><a href="#sistemas" class="hover:text-white transition-colors">Sistemas Residenciales</a></li>
+          <li><a href="#sistemas" class="hover:text-white transition-colors">Sistemas Comerciales</a></li>
+          <li><a href="#sistemas" class="hover:text-white transition-colors">Sistemas Híbridos</a></li>
+          <li><a href="#sistemas" class="hover:text-white transition-colors">Sistemas con Baterías</a></li>
+          <li><a href="#contacto" class="hover:text-white transition-colors">Mantenimiento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display font-bold text-white mb-5">Contacto</h4>
+        <ul class="space-y-3 text-sm text-white/50">
+          <li>📍 Ciudad de Panamá, Panamá</li>
+          <li>📞 <a href="tel:+50766553694" class="hover:text-white transition-colors">+507 6655-3694</a></li>
+          <li>✉️ <a href="mailto:info@erasolar.com.pa" class="hover:text-white transition-colors">info@erasolar.com.pa</a></li>
+          <li>📸 <a href="https://www.instagram.com/erasolarpa_/" target="_blank" rel="noopener" class="hover:text-white transition-colors">@erasolarpa_</a></li>
+          <li>🕐 Lun–Vie 8am–6pm</li>
+          <li>🕐 Sáb 9am–2pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t pt-8 flex flex-col md:flex-row justify-between items-center gap-4" style="border-color:rgba(255,255,255,.08)">
+      <p class="text-white/30 text-sm">© 2025 ERA Solar Energy. Todos los derechos reservados.</p>
+      <div class="flex gap-6 text-white/30 text-sm">
+        <a href="#" class="hover:text-white/70 transition-colors">Privacidad</a>
+        <a href="#" class="hover:text-white/70 transition-colors">Términos</a>
+        <a href="#" class="hover:text-white/70 transition-colors">Mapa del sitio</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOTANTE -->
+<a href="https://wa.me/50766553694?text=Hola%20ERA%20Solar%20Energy!%20Quiero%20información%20sobre%20paneles%20solares." target="_blank" rel="noopener" class="whatsapp-btn" title="WhatsApp ERA Solar">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+  /* ── Navbar scroll ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* ── Scroll reveal ── */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => observer.observe(el));
+
+  /* ── Solar Calculator ── */
+
+  // Production factors (kWh/kWp/año) according to property type
+  const PROD_FACTORS = { casa: 1400, comercio: 1500, planta: 1700 };
+
+  // Cost per kWp (USD) – residential, commercial, solar plant
+  const COST_PER_KWP  = { casa: 1100, comercio: 950, planta: 800 };
+
+  // Labels for cost reference
+  const COST_LABELS = {
+    casa:     '~$1,100/kWp residencial',
+    comercio: '~$950/kWp comercial',
+    planta:   '~$800/kWp industrial'
+  };
+
+  // Average electricity tariff ($/kWh) – Panama
+  const TARIFF = 0.18;
+
+  let propType = 'casa';
+
+  function setProp(type, btn) {
+    document.querySelectorAll('.prop-btn').forEach(b => {
+      b.style.background    = 'rgba(255,255,255,.06)';
+      b.style.borderColor   = 'rgba(255,255,255,.15)';
+      b.style.color         = 'rgba(255,255,255,.6)';
+    });
+    btn.style.background  = 'rgba(122,182,72,.25)';
+    btn.style.borderColor = '#7ab648';
+    btn.style.color       = '#9cce5f';
+    propType = type;
+    calcSolar();
+  }
+
+  function calcSolar() {
+    const consumo    = parseInt(document.getElementById('consumo').value);
+    const cityFactor = parseFloat(document.getElementById('ciudad').value);
+    const coveragePct = parseInt(document.getElementById('coverage').value);
+    const coverage   = coveragePct / 100;
+
+    // Update display labels
+    document.getElementById('consumo-val').textContent  = consumo.toLocaleString();
+    document.getElementById('coverage-val').textContent = coveragePct + '%';
+    document.getElementById('res-pct').textContent      = coveragePct + '%';
+    document.getElementById('res-bar').style.width      = coveragePct + '%';
+
+    // Annual kWh to cover
+    const consumoAnual  = consumo * 12;
+    const kwhCovered    = consumoAnual * coverage;
+
+    // System size (kWp) — adjusted by city irradiation factor
+    const prodFactor = PROD_FACTORS[propType] * cityFactor;
+    const kwp        = kwhCovered / prodFactor;
+    const kwpDisplay = kwp.toFixed(1);
+
+    // Panels (625W each, rounded up)
+    const numPanels = Math.ceil(kwp * 1000 / 625);
+    const area      = (numPanels * 2.7).toFixed(1);
+
+    // Savings
+    const savingA = Math.round(kwhCovered * TARIFF);
+    const savingM = Math.round(savingA / 12);
+
+    // Investment & ROI
+    const totalCost = Math.round(kwp * COST_PER_KWP[propType]);
+    const roiYears  = savingA > 0 ? (totalCost / savingA).toFixed(1) : '—';
+
+    // Update DOM
+    document.getElementById('res-sistema').textContent  = kwpDisplay + ' kWp';
+    document.getElementById('res-paneles').textContent  = numPanels + ' paneles';
+    document.getElementById('res-area').textContent     = area + ' m²';
+    document.getElementById('res-mensual').textContent  = '$' + savingM.toLocaleString();
+    document.getElementById('res-anual').textContent    = '$' + savingA.toLocaleString();
+    document.getElementById('res-costo').textContent    = '$' + totalCost.toLocaleString();
+    document.getElementById('res-costo-ref').textContent = COST_LABELS[propType];
+    document.getElementById('res-roi').textContent      = roiYears + ' años';
+  }
+
+  // Init calculator on load
+  calcSolar();
+
+  /* ── Formspree AJAX Submit ── */
+  async function submitForm(e) {
+    e.preventDefault();
+    const form    = document.getElementById('contactForm');
+    const btn     = document.getElementById('submit-btn');
+    const success = document.getElementById('form-success');
+    const error   = document.getElementById('form-error');
+
+    btn.textContent = 'Enviando...';
+    btn.disabled    = true;
+    error.classList.add('hidden');
+
+    try {
+      const data = new FormData(form);
+      const res  = await fetch(form.action, {
+        method:  'POST',
+        body:    data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        form.classList.add('hidden');
+        success.classList.remove('hidden');
+      } else {
+        throw new Error('Server error');
+      }
+    } catch (err) {
+      error.classList.remove('hidden');
+      btn.textContent = 'Enviar solicitud ☀️';
+      btn.disabled    = false;
+    }
+  }
+</script>
+</body>
+</html>
